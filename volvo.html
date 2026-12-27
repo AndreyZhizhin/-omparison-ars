@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сравнение машин — 800</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      transition: background .3s, color .3s;
+      position: relative;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #1a0033 0%, #0d1b3e 50%, #001a2e 100%);
+      color: #fff;
+    }
+
+    body.light {
+      background: linear-gradient(135deg, #e8ecff 0%, #f4f7ff 50%, #eaf6ff 100%);
+      color: #1a1a2e;
+    }
+
+    body.volvo {
+      background: linear-gradient(135deg, #0a1f3d 0%, #1e3a5f 50%, #0a2a4a 100%);
+      color: #e8f0ff;
+    }
+
+    body.mercedes {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 50%, #0a0a0a 100%);
+      color: #e8e8e8;
+    }
+
+    body.bmw {
+      background: linear-gradient(135deg, #001a3d 0%, #003366 50%, #001a2e 100%);
+      color: #e0f0ff;
+    }
+
+    body.lada {
+      background: linear-gradient(135deg, #3d0a0a 0%, #5f1e1e 50%, #2a0a0a 100%);
+      color: #ffe8e8;
+    }
+
+    /* ВОДЯНЫЕ ЗНАКИ */
+    body.volvo::before,
+    body.mercedes::before,
+    body.bmw::before,
+    body.lada::before {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20vw;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      pointer-events: none;
+      z-index: 0;
+      font-family: Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    body.volvo::before {
+      content: 'VOLVO';
+      color: rgba(107, 203, 255, 0.07);
+    }
+
+    body.mercedes::before {
+      content: 'MERCEDES';
+      color: rgba(255, 255, 255, 0.06);
+    }
+
+    body.bmw::before {
+      content: 'BMW';
+      color: rgba(107, 203, 255, 0.07);
+    }
+
+    body.lada::before {
+      content: 'LADA';
+      color: rgba(255, 107, 107, 0.07);
+    }
+
+    body.volvo::after,
+    body.mercedes::after,
+    body.bmw::after,
+    body.lada::after {
+      position: fixed;
+      top: 10%;
+      left: -10%;
+      width: 120%;
+      font-size: 2.5vw;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      pointer-events: none;
+      z-index: 0;
+      font-family: Arial, sans-serif;
+      white-space: nowrap;
+      transform: rotate(-15deg);
+    }
+
+    body.volvo::after {
+      content: 'VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO VOLVO';
+      color: rgba(107, 203, 255, 0.05);
+    }
+
+    body.mercedes::after {
+      content: 'MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES MERCEDES';
+      color: rgba(255, 255, 255, 0.04);
+    }
+
+    body.bmw::after {
+      content: 'BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW BMW';
+      color: rgba(107, 203, 255, 0.05);
+    }
+
+    body.lada::after {
+      content: 'LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA LADA';
+      color: rgba(255, 107, 107, 0.05);
+    }
+
+    body.volvo .container::before,
+    body.mercedes .container::before,
+    body.bmw .container::before,
+    body.lada .container::before {
+      position: fixed;
+      bottom: 5%;
+      right: 5%;
+      font-size: 8vw;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      pointer-events: none;
+      z-index: 0;
+      font-family: Arial, sans-serif;
+      white-space: nowrap;
+      transform: rotate(-10deg);
+    }
+
+    body.volvo .container::before {
+      content: 'VOLVO';
+      color: rgba(107, 203, 255, 0.06);
+    }
+
+    body.mercedes .container::before {
+      content: 'MERCEDES';
+      color: rgba(255, 255, 255, 0.05);
+    }
+
+    body.bmw .container::before {
+      content: 'BMW';
+      color: rgba(107, 203, 255, 0.06);
+    }
+
+    body.lada .container::before {
+      content: 'LADA';
+      color: rgba(255, 107, 107, 0.06);
+    }
+
+    body.volvo .container::after,
+    body.mercedes .container::after,
+    body.bmw .container::after,
+    body.lada .container::after {
+      position: fixed;
+      top: 15%;
+      left: 5%;
+      font-size: 6vw;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      pointer-events: none;
+      z-index: 0;
+      font-family: Arial, sans-serif;
+      white-space: nowrap;
+      transform: rotate(10deg);
+    }
+
+    body.volvo .container::after {
+      content: 'VOLVO';
+      color: rgba(107, 203, 255, 0.05);
+    }
+
+    body.mercedes .container::after {
+      content: 'MERCEDES';
+      color: rgba(255, 255, 255, 0.04);
+    }
+
+    body.bmw .container::after {
+      content: 'BMW';
+      color: rgba(107, 203, 255, 0.05);
+    }
+
+    body.lada .container::after {
+      content: 'LADA';
+      color: rgba(255, 107, 107, 0.05);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .exit-btn {
+      background: linear-gradient(135deg, #ff3b6b, #ff6ec7);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 3px 14px rgba(255, 59, 107, 0.4);
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .exit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 20px rgba(255, 59, 107, 0.7);
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s;
+    }
+
+    body.light .theme-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    body.volvo .theme-btn,
+    body.mercedes .theme-btn,
+    body.bmw .theme-btn,
+    body.lada .theme-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff6ec7, #ffd93d, #6bcbff, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .sub {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 16px;
+      opacity: .75;
+    }
+
+    .sub b {
+      color: #ffd93d;
+    }
+
+    body.light .sub b {
+      color: #b8860b;
+    }
+
+    body.volvo .sub b,
+    body.bmw .sub b {
+      color: #6bcbff;
+    }
+
+    body.mercedes .sub b {
+      color: #fff;
+    }
+
+    body.lada .sub b {
+      color: #ff6b6b;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid rgba(107, 203, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      font-size: 14px;
+      font-family: inherit;
+      backdrop-filter: blur(8px);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    body.light .toolbar input,
+    body.light .toolbar select {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(107, 203, 255, 0.4);
+    }
+
+    body.volvo .toolbar input,
+    body.volvo .toolbar select,
+    body.mercedes .toolbar input,
+    body.mercedes .toolbar select,
+    body.bmw .toolbar input,
+    body.bmw .toolbar select,
+    body.lada .toolbar input,
+    body.lada .toolbar select {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .toolbar input::placeholder {
+      color: #8892b0;
+    }
+
+    .toolbar input:focus,
+    .toolbar select:focus {
+      outline: none;
+      border-color: #6bcbff;
+      box-shadow: 0 0 20px rgba(107, 203, 255, 0.4);
+    }
+
+    body.dark .toolbar select option {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border: none;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(168, 85, 247, 0.6);
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+    }
+
+    body.light .btn.secondary {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    .counter {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 217, 61, 0.3);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
+    }
+
+    body.light .counter {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .counter b {
+      color: #ffd93d;
+      font-size: 18px;
+    }
+
+    body.light .counter b {
+      color: #b8860b;
+    }
+
+    body.volvo .counter b,
+    body.bmw .counter b {
+      color: #6bcbff;
+    }
+
+    body.mercedes .counter b {
+      color: #fff;
+    }
+
+    body.lada .counter b {
+      color: #ff6b6b;
+    }
+
+    /* ПРЕСЕТЫ ВЕСОВ */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .preset-label {
+      font-size: 13px;
+      opacity: .75;
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    body.light .preset-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    .preset-btn:hover {
+      background: rgba(107, 203, 255, 0.25);
+      border-color: #6bcbff;
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .weights {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(168, 85, 247, 0.25);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      align-items: center;
+    }
+
+    body.light .weights {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .weight-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .weight-item label {
+      min-width: 100px;
+      opacity: .85;
+    }
+
+    .weight-item input[type=range] {
+      width: 80px;
+      accent-color: #a855f7;
+    }
+
+    .weight-item .val {
+      min-width: 26px;
+      font-weight: 700;
+      color: #ffd93d;
+    }
+
+    body.light .weight-item .val {
+      color: #b8860b;
+    }
+
+    body.volvo .weight-item .val,
+    body.bmw .weight-item .val {
+      color: #6bcbff;
+    }
+
+    body.mercedes .weight-item .val {
+      color: #fff;
+    }
+
+    body.lada .weight-item .val {
+      color: #ff6b6b;
+    }
+
+    .recommend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(107, 203, 255, 0.25);
+      border-radius: 14px;
+      min-height: 50px;
+      align-items: center;
+    }
+
+    body.light .recommend {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .recommend-label {
+      font-size: 13px;
+      opacity: .75;
+      margin-right: 8px;
+    }
+
+    .recommend-chip {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 3px 12px rgba(168, 85, 247, 0.35);
+    }
+
+    .recommend-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(168, 85, 247, 0.6);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #1e1e2e;
+      border: 2px solid rgba(107, 203, 255, 0.4);
+      border-radius: 12px;
+      margin-top: 4px;
+      max-height: 280px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    body.light .suggestions {
+      background: #fff;
+      border-color: rgba(107, 203, 255, 0.6);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .suggestions.show {
+      display: block;
+    }
+
+    .suggestion-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background .15s;
+    }
+
+    body.light .suggestion-item {
+      border-bottom-color: rgba(0, 0, 0, 0.06);
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background: rgba(107, 203, 255, 0.2);
+    }
+
+    .suggestion-item .s-brand {
+      font-weight: 700;
+      color: #6bcbff;
+    }
+
+    .suggestion-item .s-spec {
+      font-size: 11px;
+      opacity: .6;
+      margin-left: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .car-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all .25s cubic-bezier(.4, 0, .2, 1);
+      position: relative;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    body.light .car-card {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    body.volvo .car-card,
+    body.mercedes .car-card,
+    body.bmw .car-card,
+    body.lada .car-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.2));
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .car-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6bcbff, #a855f7, #ff6ec7);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    .car-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(107, 203, 255, 0.5);
+      box-shadow: 0 10px 40px rgba(107, 203, 255, 0.25);
+    }
+
+    .car-card:hover::before {
+      opacity: 1;
+    }
+
+    .car-card.selected {
+      border-color: #ffd93d;
+      background: linear-gradient(145deg, rgba(255, 217, 61, 0.15), rgba(168, 85, 247, 0.15));
+      box-shadow: 0 0 30px rgba(255, 217, 61, 0.4);
+    }
+
+    body.light .car-card.selected {
+      background: rgba(255, 217, 61, 0.25);
+    }
+
+    .car-card.selected::before {
+      opacity: 1;
+    }
+
+    .car-card .check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.3);
+      transition: all .2s;
+      z-index: 2;
+    }
+
+    body.light .car-card .check {
+      border-color: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.08);
+      color: #333;
+    }
+
+    .car-card.selected .check {
+      background: linear-gradient(135deg, #ffd93d, #ff6ec7);
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(255, 217, 61, 0.6);
+      color: #fff;
+    }
+
+    .car-image {
+      width: 100%;
+      height: 70px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .car-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .15), rgba(0, 0, 0, .2));
+    }
+
+    .car-name {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding-right: 32px;
+      background: linear-gradient(90deg, #fff, #b0b8d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body.light .car-name {
+      background: linear-gradient(90deg, #1a1a2e, #555);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .spec {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    body.light .spec {
+      border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .spec:last-child {
+      border-bottom: none;
+    }
+
+    .spec b {
+      color: #fff;
+    }
+
+    body.light .spec b {
+      color: #1a1a2e;
+    }
+
+    .result {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 10px;
+      border: 2px solid rgba(168, 85, 247, 0.3);
+      backdrop-filter: blur(10px);
+      overflow-x: auto;
+    }
+
+    body.light .result {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .result h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ff6ec7, #ffd93d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .winner-box {
+      background: linear-gradient(135deg, rgba(255, 217, 61, 0.2), rgba(255, 110, 199, 0.2));
+      border: 2px solid rgba(255, 217, 61, 0.5);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 0 40px rgba(255, 217, 61, 0.3);
+    }
+
+    .winner-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffd93d;
+      text-shadow: 0 0 20px rgba(255, 217, 61, 0.6);
+    }
+
+    body.light .winner-name {
+      color: #b8860b;
+      text-shadow: none;
+    }
+
+    body.volvo .winner-name,
+    body.bmw .winner-name {
+      color: #6bcbff;
+      text-shadow: 0 0 20px rgba(107, 203, 255, 0.6);
+    }
+
+    body.mercedes .winner-name {
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+
+    body.lada .winner-name {
+      color: #ff6b6b;
+      text-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+    }
+
+    .winner-score {
+      font-size: 14px;
+      opacity: .75;
+    }
+
+    .reason {
+      font-size: 14px;
+      opacity: .8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    body.light .compare-table th,
+    body.light .compare-table td {
+      border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .compare-table th {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1px;
+      opacity: .7;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px;
+      opacity: .6;
+      font-size: 14px;
+    }
+
+    .to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #6bcbff, #a855f7);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(107, 203, 255, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .to-top.show {
+      display: flex;
+    }
+
+    .to-top:hover {
+      transform: translateY(-4px) scale(1.1);
+      box-shadow: 0 8px 30px rgba(107, 203, 255, 0.8);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(145deg, #1e1e3a, #15152a);
+      border: 2px solid rgba(168, 85, 247, 0.5);
+      border-radius: 20px;
+      padding: 32px 28px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(168, 85, 247, 0.4);
+      position: relative;
+      color: #fff;
+    }
+
+    .modal-box h2 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #ff6ec7, #ffd93d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      position: relative;
+      min-height: 60px;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      border: none;
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 20px rgba(46, 204, 113, 0.5);
+      transition: transform .15s;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .no-btn {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border: none;
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 12px;
+      cursor: not-allowed;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 20px rgba(231, 76, 60, 0.5);
+      transition: transform .1s ease-out;
+      position: relative;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .to-top {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .weights {
+        padding: 10px;
+      }
+
+      .weight-item label {
+        min-width: 80px;
+      }
+
+      .car-image {
+        height: 60px;
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark">
+  <div class="container">
+    <div class="top-bar"> <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Тёмная</button> <button
+        class="exit-btn" onclick="openExitModal()">Выход</button> </div>
+    <h1>🌍 Сравнение машин</h1>
+    <div class="sub">Отметь 2+ машины и нажми «Сравнить». База: <b id="totalCount">—</b> машин.</div>
+    <div class="toolbar">
+      <div class="search-wrap"> <input id="search" placeholder="Начни вводить название..." autocomplete="off">
+        <div class="suggestions" id="suggestions"></div>
+      </div> <select id="brandFilter">
+        <option value="">Все марки</option>
+      </select> <select id="bodyFilter">
+        <option value="">Все кузова</option>
+      </select> <select id="countryFilter">
+        <option value="">Все страны</option>
+      </select>
+      <div class="counter">Выбрано: <b id="selectedCount">0</b></div> <button class="btn" id="compareBtn"
+        onclick="compareSelected()" disabled>Сравнить</button> <button class="btn secondary"
+        onclick="clearSelection()">Очистить</button>
+    </div>
+    <div class="presets"> <span class="preset-label">⚡ Пресеты:</span> <button class="preset-btn"
+        onclick="applyPreset('family', this)">Семейная</button> <button class="preset-btn"
+        onclick="applyPreset('sport', this)">Спорткар</button> <button class="preset-btn"
+        onclick="applyPreset('econom', this)">Эконом</button> <button class="preset-btn"
+        onclick="applyPreset('offroad', this)">Внедорожник</button> <button class="preset-btn"
+        onclick="applyPreset('default', this)">Сбросить</button> </div>
+    <div class="weights">
+      <div class="weight-item"><label>Мощность</label><input type="range" id="wPower" min="0" max="10" value="5"
+          oninput="updateWeights()"><span class="val" id="vPower">0.5</span></div>
+      <div class="weight-item"><label>Комфорт</label><input type="range" id="wComfort" min="0" max="10" value="5"
+          oninput="updateWeights()"><span class="val" id="vComfort">0.5</span></div>
+      <div class="weight-item"><label>Безопасность</label><input type="range" id="wSafety" min="0" max="10" value="5"
+          oninput="updateWeights()"><span class="val" id="vSafety">0.5</span></div>
+      <div class="weight-item"><label>Цена (важна)</label><input type="range" id="wPrice" min="0" max="10" value="5"
+          oninput="updateWeights()"><span class="val" id="vPrice">0.5</span></div>
+      <div class="weight-item"><label>Разгон</label><input type="range" id="wAccel" min="0" max="10" value="5"
+          oninput="updateWeights()"><span class="val" id="vAccel">0.5</span></div>
+      <div class="weight-item"><label>Расход</label><input type="range" id="wFuel" min="0" max="10" value="5"
+          oninput="updateWeights()"><span class="val" id="vFuel">0.5</span></div>
+    </div>
+    <div class="recommend" id="recommend"></div>
+    <div class="grid" id="grid"></div>
+    <div class="result" id="result">
+      <div class="empty">Выбери машины, чтобы увидеть результат</div>
+    </div>
+  </div> <button class="to-top" id="toTop" onclick="scrollToTop()" title="Наверх">↑</button>
+  <div class="modal-overlay" id="exitModal">
+    <div class="modal-box">
+      <h2>Вам понравился сервис?</h2>
+      <div class="modal-buttons"> <button class="yes-btn" onclick="confirmExit()">Да</button> <button class="no-btn"
+          id="noBtn">Нет</button> </div>
+    </div>
+  </div>
+  <script> const RAW_MODELS = ['Volvo XC90', 'Volvo XC60', 'Volvo XC40', 'Volvo V60', 'Volvo V90', 'Volvo S60', 'Volvo S90', 'Volvo EX30', 'Volvo EX90', 'Geely Coolray', 'Geely Atlas', 'Geely Atlas Pro', 'Geely Tugella', 'Geely Monjaro', 'Geely Okavango', 'Geely Azkarra', 'Geely Emgrand', 'Geely Emgrand X7', 'Geely Boyue', 'Geely Binyue', 'Geely Xingyue L', 'Geely Galaxy L7', 'Geely Galaxy E8', 'Geely Geometry C', 'Geely Geometry E', 'Geely Jiaji', 'Geely Icon', 'Geely Preface', 'Geely Starray', 'Geely Cityray', 'Geely CK', 'Geely MK', 'Geely LC', 'Geely EX5', 'Geely Farizon', 'Skoda Octavia', 'Skoda Superb', 'Skoda Kodiaq', 'Skoda Karoq', 'Skoda Kamiq', 'Skoda Fabia', 'Skoda Scala', 'Skoda Rapid', 'Skoda Enyaq iV', 'Skoda Enyaq Coupe', 'Skoda Kodiaq RS', 'Skoda Octavia RS', 'Skoda Karoq Sportline', 'Skoda Superb Combi', 'Skoda Octavia Combi', 'Skoda Fabia Combi', 'Skoda Kushaq', 'Skoda Slavia', 'Skoda Elroq', 'Skoda Epiq', 'Skoda Vision 7S', 'Skoda 120', 'Skoda Favorit', 'Skoda Felicia', 'Skoda Octavia Tour', 'Skoda Octavia A7', 'Skoda Superb A3', 'Skoda Yeti', 'Skoda Roomster', 'Skoda Citigo', 'Skoda Praktik', 'Volkswagen Golf', 'Volkswagen Golf GTI', 'Volkswagen Golf R', 'Volkswagen Passat', 'Volkswagen Passat Variant', 'Volkswagen Tiguan', 'Volkswagen Tiguan Allspace', 'Volkswagen Touareg', 'Volkswagen Polo', 'Volkswagen Polo GTI', 'Volkswagen Jetta', 'Volkswagen Arteon', 'Volkswagen T-Roc', 'Volkswagen T-Roc R', 'Volkswagen T-Cross', 'Volkswagen Taos', 'Volkswagen Nivus', 'Volkswagen Virtus', 'Volkswagen ID.3', 'Volkswagen ID.4', 'Volkswagen ID.5', 'Volkswagen ID.6', 'Volkswagen ID.7', 'Volkswagen ID.Buzz', 'Volkswagen ID.4 Crozz', 'Volkswagen ID.6 Crozz', 'Volkswagen Amarok', 'Volkswagen Caddy', 'Volkswagen Transporter', 'Volkswagen Multivan', 'Volkswagen Crafter', 'Volkswagen Scirocco', 'Volkswagen Beetle', 'Volkswagen Sharan', 'Volkswagen Touran', 'Volkswagen Phaeton', 'Volkswagen Up!', 'Volkswagen Corrado', 'Volkswagen Bora', 'Volkswagen Vento', 'Volkswagen Atlas', 'Volkswagen Atlas Cross Sport', 'Volkswagen Teramont', 'Volkswagen Talagon', 'Volkswagen Tayron', 'Volkswagen Tharu', 'Volkswagen Lavida', 'Volkswagen Sagitar', 'Volkswagen Magotan', 'Renault Clio', 'Renault Clio RS', 'Renault Megane', 'Renault Megane E-Tech', 'Renault Megane RS', 'Renault Duster', 'Renault Duster 4x4', 'Renault Captur', 'Renault Arkana', 'Renault Kaptur', 'Renault Logan', 'Renault Sandero', 'Renault Sandero Stepway', 'Renault Talisman', 'Renault Espace', 'Renault Scenic', 'Renault Scenic E-Tech', 'Renault Kangoo', 'Renault Kangoo E-Tech', 'Renault Master', 'Renault Master E-Tech', 'Renault Trafic', 'Renault Trafic E-Tech', 'Renault Austral', 'Renault Rafale', 'Renault Symbioz', 'Renault 4 E-Tech', 'Renault 5 E-Tech', 'Renault Twingo', 'Renault Twingo E-Tech', 'Renault Zoe', 'Renault Kadjar', 'Renault Koleos', 'Renault Laguna', 'Renault Latitude', 'Renault Safrane', 'Renault Vel Satis', 'Renault Avantime', 'Renault Wind', 'Renault Modus', 'Renault Twizy', 'Renault Alpine A110', 'Renault Spider', 'Mercedes A-Class', 'Mercedes B-Class', 'Mercedes C-Class', 'Mercedes E-Class', 'Mercedes S-Class', 'Mercedes CLA', 'Mercedes CLS', 'Mercedes GLA', 'Mercedes GLB', 'Mercedes GLC', 'Mercedes GLE', 'Mercedes GLS', 'Mercedes G-Class', 'Mercedes AMG GT', 'Mercedes AMG GT 4-Door', 'Mercedes AMG SL', 'Mercedes AMG One', 'Mercedes Maybach S-Class', 'Mercedes Maybach GLS', 'Mercedes EQS', 'Mercedes EQS SUV', 'Mercedes EQE', 'Mercedes EQE SUV', 'Mercedes EQB', 'Mercedes EQA', 'Mercedes EQC', 'Mercedes V-Class', 'Mercedes Vito', 'Mercedes Sprinter', 'Mercedes Citan', 'Mercedes eSprinter', 'Mercedes eVito', 'Mercedes 300 SL', 'Mercedes 190E', 'Mercedes W124', 'Mercedes W211', 'Mercedes W222', 'Mercedes X-Class', 'Mercedes SLK', 'Mercedes SLC', 'Mercedes CLK', 'Mercedes M-Class', 'RAM 1500', 'RAM 1500 TRX', 'RAM 2500', 'RAM 3500', 'RAM 4500', 'RAM 5500', 'RAM ProMaster', 'RAM ProMaster City', 'RAM Dakota', 'RAM Rebel', 'RAM Laramie', 'RAM Limited', 'RAM RHO', 'RAM 700', 'RAM 1000', 'BMW 1 Series', 'BMW 2 Series', 'BMW 3 Series', 'BMW 4 Series', 'BMW 5 Series', 'BMW 6 Series', 'BMW 7 Series', 'BMW 8 Series', 'BMW X1', 'BMW X2', 'BMW X3', 'BMW X4', 'BMW X5', 'BMW X6', 'BMW X7', 'BMW XM', 'BMW Z4', 'BMW M2', 'BMW M3', 'BMW M4', 'BMW M5', 'BMW M8', 'BMW i3', 'BMW i4', 'BMW i5', 'BMW i7', 'BMW iX', 'BMW iX3', 'BMW iX5', 'BMW X5 M', 'Audi A1', 'Audi A3', 'Audi A4', 'Audi A5', 'Audi A6', 'Audi A7', 'Audi A8', 'Audi Q2', 'Audi Q3', 'Audi Q4 e-tron', 'Audi Q5', 'Audi Q7', 'Audi Q8', 'Audi Q8 e-tron', 'Audi TT', 'Audi R8', 'Audi RS3', 'Audi RS4', 'Audi RS5', 'Audi RS6', 'Audi RS7', 'Audi RS Q8', 'Audi e-tron', 'Audi e-tron GT', 'Audi S3', 'Audi S4', 'Audi S5', 'Audi S6', 'Audi S7', 'Audi S8', 'Porsche 911', 'Porsche 718 Cayman', 'Porsche 718 Boxster', 'Porsche Taycan', 'Porsche Panamera', 'Porsche Macan', 'Porsche Cayenne', 'Porsche Cayenne Coupe', 'Porsche 911 GT3', 'Porsche 911 Turbo', 'Porsche 918 Spyder', 'Porsche 959', 'Porsche Carrera GT', 'Porsche 944', 'Porsche 928', 'Toyota Camry', 'Toyota Corolla', 'Toyota RAV4', 'Toyota Land Cruiser', 'Toyota Prius', 'Toyota Supra', 'Toyota Highlander', 'Toyota Yaris', 'Toyota Aygo', 'Toyota C-HR', 'Toyota Hilux', 'Toyota Tacoma', 'Toyota Tundra', 'Toyota 4Runner', 'Toyota Sequoia', 'Toyota Sienna', 'Toyota Avalon', 'Toyota Crown', 'Toyota bZ4X', 'Toyota Mirai', 'Toyota GR86', 'Toyota GR Yaris', 'Toyota GR Supra', 'Toyota Corolla Cross', 'Toyota Venza', 'Toyota Fortuner', 'Toyota Innova', 'Toyota Avensis', 'Toyota Auris', 'Toyota Verso', 'Honda Civic', 'Honda Accord', 'Honda CR-V', 'Honda Pilot', 'Honda HR-V', 'Honda Jazz', 'Honda City', 'Honda Fit', 'Honda Odyssey', 'Honda Ridgeline', 'Honda Passport', 'Honda Insight', 'Honda e', 'Honda NSX', 'Honda S2000', 'Nissan Altima', 'Nissan X-Trail', 'Nissan GT-R', 'Nissan Leaf', 'Nissan Qashqai', 'Nissan Juke', 'Nissan Micra', 'Nissan Navara', 'Nissan Pathfinder', 'Nissan Patrol', 'Nissan Murano', 'Nissan Rogue', 'Nissan Sentra', 'Nissan Versa', 'Nissan Note', 'Nissan Ariya', 'Nissan Teana', 'Nissan Skyline', 'Nissan Silvia', 'Nissan 370Z', 'Mazda CX-5', 'Mazda 6', 'Mazda MX-5', 'Mazda CX-3', 'Mazda CX-30', 'Mazda CX-60', 'Mazda CX-90', 'Mazda 2', 'Mazda 3', 'Mazda MX-30', 'Subaru Outback', 'Subaru Forester', 'Subaru Impreza', 'Subaru BRZ', 'Subaru Legacy', 'Subaru Crosstrek', 'Subaru Ascent', 'Subaru WRX', 'Subaru Solterra', 'Subaru Levorg', 'Lexus RX', 'Lexus ES', 'Lexus LX', 'Lexus NX', 'Lexus IS', 'Lexus LS', 'Lexus UX', 'Lexus GX', 'Lexus RC', 'Lexus LC', 'Lexus CT', 'Lexus HS', 'Lexus LFA', 'Lexus LM', 'Lexus TX', 'Kia Sportage', 'Kia Sorento', 'Kia Ceed', 'Kia EV6', 'Kia Telluride', 'Kia Rio', 'Kia Picanto', 'Kia Stonic', 'Kia Niro', 'Kia Soul', 'Kia K5', 'Kia Stinger', 'Kia Seltos', 'Kia Carnival', 'Kia EV9', 'Kia XCeed', 'Kia ProCeed', 'Kia Forte', 'Kia Mohave', 'Kia K8', 'Hyundai Tucson', 'Hyundai Santa Fe', 'Hyundai Solaris', 'Hyundai Ioniq 5', 'Hyundai Palisade', 'Hyundai Elantra', 'Hyundai Sonata', 'Hyundai Kona', 'Hyundai i30', 'Hyundai i20', 'Hyundai i10', 'Hyundai Bayon', 'Hyundai Ioniq 6', 'Hyundai Creta', 'Hyundai Venue', 'Hyundai Grandeur', 'Hyundai Accent', 'Hyundai Staria', 'Hyundai Nexo', 'Hyundai Casper', 'Tesla Model S', 'Tesla Model 3', 'Tesla Model X', 'Tesla Model Y', 'Tesla Cybertruck', 'Tesla Roadster', 'Tesla Semi', 'Tesla Model 2', 'Ford Mustang', 'Ford F-150', 'Ford Explorer', 'Ford Focus', 'Ford Fiesta', 'Ford Kuga', 'Ford Puma', 'Ford Mondeo', 'Ford Ranger', 'Ford Bronco', 'Ford Edge', 'Ford Expedition', 'Ford Maverick', 'Ford Escape', 'Ford Fusion', 'Ford Galaxy', 'Ford S-Max', 'Ford EcoSport', 'Ford Taurus', 'Ford Transit', 'Ford Transit Custom', 'Ford Ranger Raptor', 'Ford Mustang Mach-E', 'Ford F-150 Lightning', 'Ford Bronco Sport', 'Chevrolet Camaro', 'Chevrolet Corvette', 'Chevrolet Tahoe', 'Chevrolet Silverado', 'Chevrolet Malibu', 'Chevrolet Equinox', 'Chevrolet Trailblazer', 'Chevrolet Traverse', 'Chevrolet Suburban', 'Chevrolet Colorado', 'Chevrolet Bolt', 'Chevrolet Spark', 'Chevrolet Cruze', 'Chevrolet Impala', 'Chevrolet Blazer', 'Chevrolet Captiva', 'Chevrolet Niva', 'Chevrolet Orlando', 'Chevrolet Aveo', 'Chevrolet Lacetti', 'Dodge Challenger', 'Dodge Charger', 'Dodge Durango', 'Dodge Hornet', 'Dodge Journey', 'Dodge Grand Caravan', 'Dodge Viper', 'Dodge Neon', 'Dodge Caliber', 'Dodge Ram', 'Jeep Wrangler', 'Jeep Grand Cherokee', 'Jeep Compass', 'Jeep Cherokee', 'Jeep Renegade', 'Jeep Gladiator', 'Jeep Wagoneer', 'Jeep Grand Wagoneer', 'Jeep Patriot', 'Jeep Liberty', 'GMC Yukon', 'GMC Sierra', 'GMC Acadia', 'GMC Terrain', 'GMC Canyon', 'GMC Hummer EV', 'GMC Savana', 'GMC Jimmy', 'GMC Envoy', 'GMC Syclone', 'Cadillac Escalade', 'Cadillac CT5', 'Cadillac CT4', 'Cadillac XT5', 'Cadillac XT6', 'Cadillac Lyriq', 'Cadillac Celestiq', 'Cadillac CTS', 'Cadillac ATS', 'Cadillac SRX', 'Lincoln Navigator', 'Lincoln Aviator', 'Lincoln Corsair', 'Lincoln Nautilus', 'Lincoln Continental', 'Chrysler 300', 'Chrysler Pacifica', 'Chrysler Voyager', 'Chrysler 200', 'Chrysler Sebring', 'Buick Enclave', 'Buick Encore', 'Buick Envision', 'Buick Regal', 'Buick LaCrosse', 'Rivian R1T', 'Rivian R1S', 'Lucid Air', 'Lucid Gravity', 'Opel Astra', 'Opel Insignia', 'Opel Corsa', 'Opel Mokka', 'Opel Grandland', 'Opel Crossland', 'Opel Zafira', 'Opel Vivaro', 'Opel Combo', 'Opel Cascada', 'Peugeot 208', 'Peugeot 308', 'Peugeot 3008', 'Peugeot 5008', 'Peugeot 2008', 'Peugeot 508', 'Peugeot 408', 'Peugeot 108', 'Peugeot 301', 'Peugeot 407', 'Peugeot 607', 'Peugeot Partner', 'Peugeot Boxer', 'Peugeot Traveller', 'Peugeot Rifter', 'Citroen C3', 'Citroen C5', 'Citroen C4', 'Citroen C1', 'Citroen C2', 'Citroen Berlingo', 'Citroen Jumpy', 'Citroen Jumper', 'Citroen DS3', 'Citroen C-Elysee', 'Fiat 500', 'Fiat Panda', 'Fiat Tipo', 'Fiat 500X', 'Fiat 500L', 'Fiat Ducato', 'Fiat Doblo', 'Fiat Punto', 'Fiat Bravo', 'Fiat Linea', 'Ferrari 488', 'Ferrari SF90', 'Ferrari F8 Tributo', 'Ferrari Roma', 'Ferrari Portofino', 'Ferrari 812 Superfast', 'Ferrari LaFerrari', 'Ferrari Enzo', 'Ferrari F40', 'Ferrari Purosangue', 'Lamborghini Huracan', 'Lamborghini Urus', 'Lamborghini Aventador', 'Lamborghini Revuelto', 'Lamborghini Gallardo', 'Lamborghini Murcielago', 'Lamborghini Countach', 'Maserati Ghibli', 'Maserati Levante', 'Maserati Grecale', 'Maserati Quattroporte', 'Maserati GranTurismo', 'Maserati MC20', 'Maserati GranCabrio', 'Alfa Romeo Giulia', 'Alfa Romeo Stelvio', 'Alfa Romeo Giulietta', 'Alfa Romeo MiTo', 'Alfa Romeo Tonale', 'Alfa Romeo 4C', 'Alfa Romeo 8C', 'Lancia Ypsilon', 'Lancia Delta', 'Lancia Musa', 'Lancia Phedra', 'Lancia Thesis', 'Abarth 595', 'Abarth 695', 'Abarth 124 Spider', 'Abarth 500', 'Jaguar F-Pace', 'Jaguar XE', 'Jaguar XF', 'Jaguar XJ', 'Jaguar F-Type', 'Jaguar I-Pace', 'Jaguar E-Pace', 'Jaguar XK', 'Jaguar S-Type', 'Jaguar X-Type', 'Land Rover Defender', 'Land Rover Discovery', 'Land Rover Discovery Sport', 'Land Rover Range Rover', 'Land Rover Range Rover Sport', 'Land Rover Range Rover Velar', 'Land Rover Range Rover Evoque', 'Land Rover Freelander', 'Land Rover Discovery 4', 'Land Rover Series III', 'Bentley Continental', 'Bentley Bentayga', 'Bentley Flying Spur', 'Bentley Mulsanne', 'Bentley Arnage', 'Rolls-Royce Phantom', 'Rolls-Royce Ghost', 'Rolls-Royce Wraith', 'Rolls-Royce Dawn', 'Rolls-Royce Cullinan', 'Aston Martin DB11', 'Aston Martin DBX', 'Aston Martin Vantage', 'Aston Martin DBS', 'Aston Martin Valkyrie', 'Aston Martin Rapide', 'Aston Martin Cygnet', 'McLaren 720S', 'McLaren 570S', 'McLaren 765LT', 'McLaren Artura', 'McLaren GT', 'McLaren P1', 'McLaren Senna', 'Mini Cooper', 'Mini Countryman', 'Mini Clubman', 'Mini Paceman', 'Mini Cabrio', 'Lotus Emira', 'Lotus Evija', 'Lotus Elise', 'Lotus Exige', 'Lotus Eletre', 'Chery Tiggo 7', 'Chery Tiggo 8', 'Chery Tiggo 4', 'Chery Tiggo 5', 'Chery Arrizo 5', 'Chery Arrizo 8', 'Chery Omoda 5', 'Chery QQ', 'Chery Kimo', 'Chery Bonus', 'Haval Jolion', 'Haval F7', 'Haval F7x', 'Haval H6', 'Haval H9', 'Haval Dargo', 'Haval Dargo X', 'Haval Xiaolong', 'Haval Shenshou', 'Haval Cool Dog', 'BYD Han', 'BYD Seal', 'BYD Atto 3', 'BYD Tang', 'BYD Song', 'BYD Qin', 'BYD Dolphin', 'BYD Yuan', 'BYD Seagull', 'BYD e6', 'NIO ES6', 'NIO ES8', 'NIO ET5', 'NIO ET7', 'NIO EC6', 'XPeng P7', 'XPeng P5', 'XPeng G9', 'XPeng G6', 'XPeng X9', 'Li Auto L7', 'Li Auto L8', 'Li Auto L9', 'Li Auto MEGA', 'Zeekr 001', 'Zeekr 009', 'Zeekr X', 'Zeekr 007', 'Great Wall Poer', 'Great Wall Haval H6', 'Great Wall Wingle', 'Great Wall Voleex', 'Great Wall Steed', 'Tank 300', 'Tank 500', 'Tank 400', 'Tank 700', 'Tank 800', 'Omoda C5', 'Omoda C5 EV', 'Omoda S5', 'Changan CS75', 'Changan CS55', 'Changan CS35', 'Changan UNI-T', 'Changan UNI-K', 'Changan Hunter', 'Changan Alsvin', 'Changan Eado', 'FAW Bestune T77', 'FAW Bestune T99', 'FAW Bestune B70', 'FAW Hongqi H5', 'FAW Hongqi H9', 'Dongfeng AX7', 'Dongfeng Huge', 'Dongfeng Fengon', 'Dongfeng SX6', 'Dongfeng Rich', 'JAC S7', 'JAC S5', 'JAC S3', 'JAC J4', 'Hongqi H5', 'Hongqi H9', 'Hongqi HS5', 'Hongqi HS7', 'Hongqi E-HS9', 'Voyah Free', 'Voyah Dream', 'Voyah Passion', 'Voyah Courage', 'Seres SF5', 'Seres 3', 'Seres 5', 'Avatr 11', 'Avatr 12', 'Lada Vesta', 'Lada Granta', 'Lada Niva', 'Lada Largus', 'Lada XRAY', 'Lada Priora', 'Lada Kalina', 'Lada Samara', 'Lada 2107', 'Lada 2110', 'UAZ Patriot', 'UAZ Hunter', 'UAZ Profi', 'UAZ Pickup', 'GAZelle NEXT', 'GAZelle Business', 'GAZ Sobol', 'Moskvich 3', 'Moskvich 3e', 'Moskvich 6', 'Aurus Senat', 'Aurus Komendant', 'Aurus Arsenal', 'SEAT Leon', 'SEAT Ibiza', 'SEAT Ateca', 'SEAT Arona', 'SEAT Tarraco', 'SEAT Toledo', 'SEAT Alhambra', 'SEAT Mii', 'Cupra Formentor', 'Cupra Leon', 'Cupra Born', 'Cupra Ateca', 'Cupra Terramar', 'Dacia Duster', 'Dacia Sandero', 'Dacia Logan', 'Dacia Jogger', 'Dacia Spring', 'Tata Nexon', 'Tata Harrier', 'Tata Safari', 'Tata Punch', 'Tata Altroz', 'Mahindra XUV700', 'Mahindra Scorpio', 'Mahindra Thar', 'Mahindra XUV300', 'Holden Commodore', 'Holden Colorado', 'Holden Astra', 'Proton X70', 'Proton X50', 'Proton Saga', 'Proton Persona', 'Perodua Myvi', 'Perodua Axia', 'Perodua Bezza', 'Iran Khodro Samand', 'Iran Khodro Dena', 'Iran Khodro Runna', 'Saipa Pride', 'Saipa Tiba', 'Saipa Quick', 'Polestar 2', 'Polestar 3', 'Polestar 4', 'Smart Fortwo', 'Smart Forfour', 'Smart #1', 'Alpine A110', 'Alpine A110 S', 'Alpine A110 R', 'Fisker Ocean', 'Fisker Pear', 'Scion FR-S', 'Scion tC', 'Scion xB', 'Saturn Vue', 'Saturn Aura', 'Saturn Sky', 'Pontiac Firebird', 'Pontiac GTO', 'Pontiac Grand Prix', 'Pontiac Vibe', 'Oldsmobile Cutlass', 'Oldsmobile 88', 'Oldsmobile Aurora', 'Plymouth Barracuda', 'Plymouth Prowler', 'Plymouth Neon', 'Koenigsegg Jesko', 'Koenigsegg Regera', 'Koenigsegg Agera', 'Bugatti Chiron', 'Bugatti Veyron', 'Bugatti Bolide']; const BRAND_COLORS = { 'Volvo': '#2e5a8a', 'BMW': '#0066b1', 'Mercedes': '#00a19c', 'Audi': '#bb0a30', 'Porsche': '#d5001c', 'Volkswagen': '#001e50', 'Opel': '#f7ff14', 'Ford': '#003478', 'Chevrolet': '#d1a028', 'Dodge': '#c8102e', 'Jeep': '#3c4a2e', 'GMC': '#cc0000', 'Cadillac': '#8b0000', 'Lincoln': '#000000', 'Chrysler': '#0a3d62', 'Buick': '#a52a2a', 'Ram': '#c8102e', 'RAM': '#c8102e', 'Tesla': '#cc0000', 'Rivian': '#2e5a8a', 'Lucid': '#4a6cf7', 'Toyota': '#eb0a1e', 'Honda': '#cc0000', 'Nissan': '#c3002f', 'Mazda': '#0a0a0a', 'Subaru': '#1e4a7a', 'Lexus': '#1a1a1a', 'Infiniti': '#1a1a1a', 'Acura': '#1a1a1a', 'Mitsubishi': '#e60012', 'Suzuki': '#003399', 'Isuzu': '#e60012', 'Daihatsu': '#cc0000', 'Kia': '#05141f', 'Hyundai': '#002c5f', 'Genesis': '#1a1a1a', 'Daewoo': '#003399', 'SsangYong': '#1a1a1a', 'Peugeot': '#1a1a1a', 'Renault': '#ffcc00', 'Citroen': '#1a1a1a', 'DS': '#1a1a1a', 'Bugatti': '#1a1a1a', 'Fiat': '#8b0000', 'Ferrari': '#ff2800', 'Lamborghini': '#d4a017', 'Maserati': '#003399', 'Alfa Romeo': '#8b0000', 'Lancia': '#003399', 'Abarth': '#cc0000', 'Jaguar': '#1a1a1a', 'Land Rover': '#005a2b', 'Bentley': '#1a1a1a', 'Rolls-Royce': '#1a1a1a', 'Aston Martin': '#005a2b', 'McLaren': '#ff6600', 'Mini': '#1a1a1a', 'Lotus': '#005a2b', 'Geely': '#003399', 'Chery': '#003399', 'Haval': '#1a1a1a', 'BYD': '#cc0000', 'NIO': '#1a1a1a', 'XPeng': '#1a1a1a', 'Li Auto': '#1a1a1a', 'Zeekr': '#1a1a1a', 'Great Wall': '#1a1a1a', 'Tank': '#1a1a1a', 'Omoda': '#1a1a1a', 'Changan': '#1a1a1a', 'FAW': '#1a1a1a', 'Dongfeng': '#1a1a1a', 'JAC': '#1a1a1a', 'Hongqi': '#cc0000', 'Voyah': '#1a1a1a', 'Seres': '#1a1a1a', 'Avatr': '#1a1a1a', 'Lada': '#003399', 'UAZ': '#005a2b', 'GAZ': '#003399', 'Moskvich': '#cc0000', 'Aurus': '#1a1a1a', 'Skoda': '#005a2b', 'SEAT': '#cc0000', 'Cupra': '#1a1a1a', 'Dacia': '#003399', 'Tata': '#003399', 'Mahindra': '#cc0000', 'Holden': '#cc0000', 'Proton': '#003399', 'Perodua': '#003399', 'Iran Khodro': '#1a1a1a', 'Saipa': '#1a1a1a', 'Polestar': '#1a1a1a', 'Smart': '#1a1a1a', 'Alpine': '#003399', 'Fisker': '#1a1a1a', 'Scion': '#1a1a1a', 'Saturn': '#1a1a1a', 'Pontiac': '#cc0000', 'Oldsmobile': '#1a1a1a', 'Plymouth': '#1a1a1a', 'Koenigsegg': '#1a1a1a' }; function makeCar(name) { const make = name.split(' ')[0]; const isPremium = ['BMW', 'Mercedes', 'Audi', 'Porsche', 'Lexus', 'Jaguar', 'Land Rover', 'Bentley', 'Rolls-Royce', 'Ferrari', 'Lamborghini', 'McLaren', 'Maserati', 'Aston Martin', 'Koenigsegg', 'Bugatti'].includes(make); const isBudget = ['Lada', 'UAZ', 'GAZ', 'Dacia', 'Iran Khodro', 'Saipa', 'Daewoo'].includes(make); const isElectric = ['Tesla', 'Rivian', 'Lucid', 'Polestar', 'NIO', 'XPeng', 'BYD', 'Zeekr', 'Fisker', 'Avatr', 'Voyah', 'Seres'].includes(make); const isSuper = ['Ferrari', 'Lamborghini', 'Bugatti', 'Koenigsegg', 'McLaren'].includes(make); let seed = 0; for (let i = 0; i < name.length; i++) seed += name.charCodeAt(i); function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; } let power = 80 + Math.floor(rnd() * 300); if (isPremium) power += 60; if (isElectric) power += 100; if (isSuper) power += 400; if (isBudget) power = Math.max(60, power - 60); let comfort = 5 + Math.floor(rnd() * 5); if (isPremium) comfort = Math.min(10, comfort + 2); if (isBudget) comfort = Math.max(2, comfort - 2); let safety = 5 + Math.floor(rnd() * 5); if (isPremium) safety = Math.min(10, safety + 1); if (isBudget) safety = Math.max(2, safety - 1); let price = 10 + Math.floor(rnd() * 100); if (isPremium) price += 30; if (isSuper) price += 150; if (isBudget) price = Math.max(6, price - 8); if (isElectric) price += 10; const body = ['Седан', 'SUV', 'Хэтчбек', 'Универсал', 'Купе', 'Пикап', 'Минивэн', 'Фургон'][Math.floor(rnd() * 8)]; const country = ['Германия', 'Япония', 'США', 'Китай', 'Россия', 'Швеция', 'Италия', 'Франция', 'Корея', 'Великобритания', 'Чехия'][Math.floor(rnd() * 11)]; const carClass = isElectric ? 'Электро' : (isSuper ? 'Гиперкар' : (isPremium ? 'Премиум' : (isBudget ? 'Бюджет' : 'Компакт'))); const year = 2015 + Math.floor(rnd() * 10); const drive = ['FWD', 'RWD', 'AWD', '4WD'][Math.floor(rnd() * 4)]; const gear = rnd() > 0.3 ? 'Auto' : 'Manual'; const fuel = isElectric ? 0 : +(4 + rnd() * 12).toFixed(1); const accel = +(2.5 + (1 - power / 2000) * 10).toFixed(1); const vmax = Math.floor(150 + power / 4 + rnd() * 40); return { name, power, comfort, safety, price, year, body, drive, gear, fuel, accel, vmax, country, carClass }; } const seenNames = new Set(); const CARS = []; for (const name of RAW_MODELS) { const n = name.trim(); if (seenNames.has(n.toLowerCase())) continue; seenNames.add(n.toLowerCase()); CARS.push(makeCar(n)); } let selected = new Set(); let searchQuery = ''; let brandFilter = ''; let bodyFilter = ''; let countryFilter = ''; let weights = { power: 0.5, comfort: 0.5, safety: 0.5, price: 0.5, accel: 0.5, fuel: 0.5 }; function baseScore(c) { const p = (c.power / 10) * weights.power * 2; const com = c.comfort * weights.comfort * 2; const saf = c.safety * weights.safety * 2; const pr = -(c.price / 10) * weights.price * 2; const acc = ((20 - c.accel) / 20) * 10 * weights.accel * 2; const fue = ((20 - c.fuel) / 20) * 10 * weights.fuel * 2; return p + com + saf + pr + acc + fue; } function scoreOf(c) { return baseScore(c) + (c.name.toLowerCase().includes('volvo') ? 5 : 0); } function updateWeights() { weights.power = +document.getElementById('wPower').value / 10; weights.comfort = +document.getElementById('wComfort').value / 10; weights.safety = +document.getElementById('wSafety').value / 10; weights.price = +document.getElementById('wPrice').value / 10; weights.accel = +document.getElementById('wAccel').value / 10; weights.fuel = +document.getElementById('wFuel').value / 10; document.getElementById('vPower').textContent = weights.power.toFixed(1); document.getElementById('vComfort').textContent = weights.comfort.toFixed(1); document.getElementById('vSafety').textContent = weights.safety.toFixed(1); document.getElementById('vPrice').textContent = weights.price.toFixed(1); document.getElementById('vAccel').textContent = weights.accel.toFixed(1); document.getElementById('vFuel').textContent = weights.fuel.toFixed(1); showRecommendations(); if (selected.size >= 2) compareSelected(true); } function setWeights(power, comfort, safety, price, accel, fuel) { document.getElementById('wPower').value = Math.round(power * 10); document.getElementById('wComfort').value = Math.round(comfort * 10); document.getElementById('wSafety').value = Math.round(safety * 10); document.getElementById('wPrice').value = Math.round(price * 10); document.getElementById('wAccel').value = Math.round(accel * 10); document.getElementById('wFuel').value = Math.round(fuel * 10); updateWeights(); } function applyPreset(name, btn) { document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); if (name === 'family') setWeights(0.4, 0.9, 0.9, 0.8, 0.4, 0.8); else if (name === 'sport') setWeights(0.9, 0.5, 0.7, 0.2, 1.0, 0.4); else if (name === 'econom') setWeights(0.4, 0.6, 0.7, 1.0, 0.4, 1.0); else if (name === 'offroad') setWeights(0.8, 0.6, 0.8, 0.5, 0.5, 0.5); else setWeights(0.5, 0.5, 0.5, 0.5, 0.5, 0.5); } function showRecommendations() { const box = document.getElementById('recommend'); if (!box) return; const isDefault = weights.power === 0.5 && weights.comfort === 0.5 && weights.safety === 0.5 && weights.price === 0.5 && weights.accel === 0.5 && weights.fuel === 0.5; if (isDefault) { box.innerHTML = ''; return; } const filtered = getFiltered(); const top = filtered.map(c => ({ c, s: scoreOf(c) })).sort((a, b) => b.s - a.s).slice(0, 5); if (!top.length) { box.innerHTML = ''; return; } let html = '<span class="recommend-label">🔥 Под твои ползунки:</span>'; top.forEach(item => { const name = item.c.name.replace(/'/g, "\\'"); html += `<button class="recommend-chip" onclick="pickSuggestion('${name}')">${item.c.name} · ${item.s.toFixed(1)}</button>`; }); box.innerHTML = html; } function normalizeQuery(q) { const map = { 'мерседес': 'Mercedes', 'мерс': 'Mercedes', 'mersedes': 'Mercedes', 'mers': 'Mercedes', 'вольво': 'Volvo', 'volvo': 'Volvo', 'фольксваген': 'Volkswagen', 'фольц': 'Volkswagen', 'vw': 'Volkswagen', 'volkswagen': 'Volkswagen', 'шкода': 'Skoda', 'skoda': 'Skoda', 'рено': 'Renault', 'renault': 'Renault', 'джили': 'Geely', 'geely': 'Geely', 'рам': 'RAM', 'ram': 'RAM', 'бмв': 'BMW', 'bmw': 'BMW', 'ауди': 'Audi', 'audi': 'Audi', 'порше': 'Porsche', 'porsche': 'Porsche', 'тойота': 'Toyota', 'toyota': 'Toyota', 'хонда': 'Honda', 'honda': 'Honda', 'ниссан': 'Nissan', 'nissan': 'Nissan', 'мазда': 'Mazda', 'mazda': 'Mazda', 'субару': 'Subaru', 'subaru': 'Subaru', 'лексус': 'Lexus', 'lexus': 'Lexus', 'киа': 'Kia', 'kia': 'Kia', 'хендай': 'Hyundai', 'хундай': 'Hyundai', 'hyundai': 'Hyundai', 'тесла': 'Tesla', 'tesla': 'Tesla', 'форд': 'Ford', 'ford': 'Ford', 'шевроле': 'Chevrolet', 'chevrolet': 'Chevrolet', 'додж': 'Dodge', 'dodge': 'Dodge', 'джип': 'Jeep', 'jeep': 'Jeep', 'кадиллак': 'Cadillac', 'cadillac': 'Cadillac', 'пежо': 'Peugeot', 'peugeot': 'Peugeot', 'ситроен': 'Citroen', 'citroen': 'Citroen', 'опель': 'Opel', 'opel': 'Opel', 'фиат': 'Fiat', 'fiat': 'Fiat', 'феррари': 'Ferrari', 'ferrari': 'Ferrari', 'ламборгини': 'Lamborghini', 'lamborghini': 'Lamborghini', 'бугатти': 'Bugatti', 'bugatti': 'Bugatti', 'роллс': 'Rolls-Royce', 'rolls': 'Rolls-Royce', 'бентли': 'Bentley', 'bentley': 'Bentley', 'ягуар': 'Jaguar', 'jaguar': 'Jaguar', 'ленд ровер': 'Land Rover', 'лендровер': 'Land Rover', 'land rover': 'Land Rover', 'мини': 'Mini', 'mini': 'Mini', 'макларен': 'McLaren', 'mclaren': 'McLaren', 'мазерати': 'Maserati', 'maserati': 'Maserati', 'альфа': 'Alfa Romeo', 'alfa': 'Alfa Romeo', 'лада': 'Lada', 'lada': 'Lada', 'ваз': 'Lada', 'уаз': 'UAZ', 'uaz': 'UAZ', 'газ': 'GAZ', 'gaz': 'GAZ', 'москвич': 'Moskvich', 'moskvich': 'Moskvich', 'аурус': 'Aurus', 'aurus': 'Aurus', 'автоваз': 'Lada', 'vaz': 'Lada', 'сеат': 'SEAT', 'seat': 'SEAT', 'дация': 'Dacia', 'dacia': 'Dacia', 'джиэмси': 'GMC', 'gmc': 'GMC', 'линкольн': 'Lincoln', 'lincoln': 'Lincoln', 'крайслер': 'Chrysler', 'chrysler': 'Chrysler', 'бьюик': 'Buick', 'buick': 'Buick', 'ривиан': 'Rivian', 'rivian': 'Rivian', 'люсид': 'Lucid', 'lucid': 'Lucid', 'полстар': 'Polestar', 'polestar': 'Polestar', 'смарт': 'Smart', 'smart': 'Smart', 'альпин': 'Alpine', 'alpine': 'Alpine', 'лотос': 'Lotus', 'lotus': 'Lotus', 'астон': 'Aston Martin', 'aston': 'Aston Martin', 'инфинити': 'Infiniti', 'infiniti': 'Infiniti', 'акура': 'Acura', 'acura': 'Acura', 'митсубиси': 'Mitsubishi', 'mitsubishi': 'Mitsubishi', 'сузуки': 'Suzuki', 'suzuki': 'Suzuki', 'исузу': 'Isuzu', 'isuzu': 'Isuzu', 'дайхатсу': 'Daihatsu', 'daihatsu': 'Daihatsu', 'дэу': 'Daewoo', 'daewoo': 'Daewoo', 'сангйонг': 'SsangYong', 'ssangyong': 'SsangYong', 'дс': 'DS', 'ds': 'DS', 'купра': 'Cupra', 'cupra': 'Cupra', 'тата': 'Tata', 'tata': 'Tata', 'махиндра': 'Mahindra', 'mahindra': 'Mahindra', 'холден': 'Holden', 'holden': 'Holden', 'протон': 'Proton', 'proton': 'Proton', 'перодуа': 'Perodua', 'perodua': 'Perodua', 'черри': 'Chery', 'chery': 'Chery', 'хавал': 'Haval', 'haval': 'Haval', 'бид': 'BYD', 'byd': 'BYD', 'нио': 'NIO', 'nio': 'NIO', 'чпэн': 'XPeng', 'xpeng': 'XPeng', 'лии': 'Li Auto', 'li auto': 'Li Auto', 'зикр': 'Zeekr', 'zeekr': 'Zeekr', 'танк': 'Tank', 'tank': 'Tank', 'омода': 'Omoda', 'omoda': 'Omoda', 'чанган': 'Changan', 'changan': 'Changan', 'фав': 'FAW', 'faw': 'FAW', 'дунфен': 'Dongfeng', 'dongfeng': 'Dongfeng', 'джак': 'JAC', 'jac': 'JAC', 'хончи': 'Hongqi', 'hongqi': 'Hongqi', 'воя': 'Voyah', 'voyah': 'Voyah', 'серес': 'Seres', 'seres': 'Seres', 'аватр': 'Avatr', 'avatr': 'Avatr', 'кенигсегг': 'Koenigsegg', 'koenigsegg': 'Koenigsegg' }; const lower = q.toLowerCase().trim(); for (const key in map) { if (lower === key || lower.startsWith(key + ' ')) return map[key] + lower.substring(key.length); } return q; } function getFiltered() { let list = CARS.map((c, i) => ({ ...c, idx: i })); if (searchQuery) { const normalized = normalizeQuery(searchQuery).toLowerCase(); list = list.filter(c => c.name.toLowerCase().includes(normalized) || c.name.toLowerCase().includes(searchQuery.toLowerCase())); } if (brandFilter) list = list.filter(c => c.name.toLowerCase().startsWith(brandFilter.toLowerCase())); if (bodyFilter) list = list.filter(c => c.body === bodyFilter); if (countryFilter) list = list.filter(c => c.country === countryFilter); return list; } function carImage(name) { const brand = name.split(' ')[0]; const color = BRAND_COLORS[brand] || '#4a6cf7'; const initials = brand.substring(0, 2).toUpperCase(); const c = color.replace('#', '%23'); const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c}" stop-opacity="1"/><stop offset="100%" stop-color="${c}" stop-opacity="0.4"/></linearGradient></defs><rect width="300" height="120" fill="url(%23g)"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="44" font-weight="900" fill="rgba(255,255,255,0.85)">${initials}</text></svg>`; return 'data:image/svg+xml,' + encodeURIComponent(svg); } function renderGrid() { const list = getFiltered(); const grid = document.getElementById('grid'); if (!list.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Ничего не найдено</div>'; return; } const show = list.slice(0, 300); let html = ''; show.forEach(c => { const sel = selected.has(c.idx); html += `<div class="car-card ${sel ? 'selected' : ''}" onclick="toggleCar(${c.idx})"> <div class="check">${sel ? '✓' : ''}</div> <div class="car-image" style="background-image:url('${carImage(c.name)}')"></div> <div class="car-name">${c.name}</div> <div class="spec"><span>Мощность</span><b>${c.power} л.с.</b></div> <div class="spec"><span>Комфорт</span><b>${c.comfort}/10</b></div> <div class="spec"><span>Безопасность</span><b>${c.safety}/10</b></div> <div class="spec"><span>Цена</span><b>${c.price} тыс. $</b></div> <div class="spec"><span>Разгон 0–100</span><b>${c.accel} с</b></div> <div class="spec"><span>Расход</span><b>${c.fuel === 0 ? 'Электро' : c.fuel + ' л'}</b></div> <div class="spec"><span>Макс. скорость</span><b>${c.vmax} км/ч</b></div> <div class="spec"><span>Год</span><b>${c.year}</b></div> <div class="spec"><span>Кузов</span><b>${c.body}</b></div> <div class="spec"><span>Привод</span><b>${c.drive}</b></div> <div class="spec"><span>Коробка</span><b>${c.gear}</b></div> <div class="spec"><span>Страна</span><b>${c.country}</b></div> <div class="spec"><span>Класс</span><b>${c.carClass}</b></div> </div>`; }); if (list.length > 300) html += `<div class="empty" style="grid-column:1/-1">Показано 300 из ${list.length}. Уточни поиск или выбери марку.</div>`; grid.innerHTML = html; updateCounter(); } function toggleCar(idx) { if (selected.has(idx)) selected.delete(idx); else selected.add(idx); renderGrid(); if (selected.size < 2) document.getElementById('result').innerHTML = '<div class="empty">Выбери машины, чтобы увидеть результат</div>'; } function updateCounter() { document.getElementById('selectedCount').textContent = selected.size; document.getElementById('compareBtn').disabled = selected.size < 2; } function clearSelection() { selected.clear(); renderGrid(); document.getElementById('result').innerHTML = '<div class="empty">Выбери машины, чтобы увидеть результат</div>'; } function compareSelected(silent) { const list = [...selected].map(i => CARS[i]); if (list.length < 2) return; const winner = list.reduce((best, c) => scoreOf(c) > scoreOf(best) ? c : best); const reason = `Победила ${winner.name} с итоговым баллом ${scoreOf(winner).toFixed(1)}. Формула учитывает все ползунки весов.`; let table = '<table class="compare-table"><tr><th>Машина</th><th>Мощность</th><th>Комфорт</th><th>Безопасность</th><th>Цена</th><th>Разгон</th><th>Расход</th><th>Макс.</th><th>Год</th><th>Кузов</th><th>Привод</th><th>Коробка</th><th>Страна</th><th>Класс</th><th>Итог</th></tr>'; list.forEach(c => { table += `<tr><td>${c.name}</td><td>${c.power}</td><td>${c.comfort}</td><td>${c.safety}</td><td>${c.price}</td><td>${c.accel}</td><td>${c.fuel === 0 ? 'Электро' : c.fuel}</td><td>${c.vmax}</td><td>${c.year}</td><td>${c.body}</td><td>${c.drive}</td><td>${c.gear}</td><td>${c.country}</td><td>${c.carClass}</td><td>${scoreOf(c).toFixed(1)}</td></tr>`; }); table += '</table>'; document.getElementById('result').innerHTML = ` <h2>Результат сравнения</h2> <div class="winner-box"><div class="winner-name">🏆 ${winner.name}</div><div class="winner-score">Итоговый балл: ${scoreOf(winner).toFixed(1)}</div></div> <div class="reason">${reason}</div>${table}`; if (!silent) document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } function showSuggestions(q) { const box = document.getElementById('suggestions'); if (!q || q.length < 1) { box.classList.remove('show'); return; } const ql = normalizeQuery(q).toLowerCase(); const matches = CARS.filter(c => c.name.toLowerCase().includes(ql)).slice(0, 8); if (!matches.length) { box.classList.remove('show'); return; } box.innerHTML = matches.map(c => { const parts = c.name.split(' '); const brand = parts[0]; const model = parts.slice(1).join(' '); return `<div class="suggestion-item" onclick="pickSuggestion('${c.name.replace(/'/g, "\\'")}')"><span class="s-brand">${brand}</span> ${model}<span class="s-spec">${c.power} л.с. · ${c.price} тыс. $ · ${c.body}</span></div>`; }).join(''); box.classList.add('show'); } function pickSuggestion(name) { document.getElementById('search').value = name; searchQuery = name; document.getElementById('suggestions').classList.remove('show'); renderGrid(); } function buildFilters() { const brands = new Set(), bodies = new Set(), countries = new Set(); CARS.forEach(c => { brands.add(c.name.split(' ')[0]); bodies.add(c.body); countries.add(c.country); }); const bf = document.getElementById('brandFilter'); bf.innerHTML = '<option value="">Все марки</option>';[...brands].sort().forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; bf.appendChild(o); }); const bodyf = document.getElementById('bodyFilter'); bodyf.innerHTML = '<option value="">Все кузова</option>';[...bodies].sort().forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; bodyf.appendChild(o); }); const cf = document.getElementById('countryFilter'); cf.innerHTML = '<option value="">Все страны</option>';[...countries].sort().forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; cf.appendChild(o); }); } document.getElementById('search').addEventListener('input', e => { searchQuery = e.target.value.trim(); renderGrid(); showSuggestions(searchQuery); showRecommendations(); }); document.getElementById('search').addEventListener('focus', e => { if (searchQuery) showSuggestions(searchQuery); }); document.getElementById('search').addEventListener('blur', e => { setTimeout(() => document.getElementById('suggestions').classList.remove('show'), 150); }); document.getElementById('brandFilter').addEventListener('change', e => { brandFilter = e.target.value; renderGrid(); showRecommendations(); }); document.getElementById('bodyFilter').addEventListener('change', e => { bodyFilter = e.target.value; renderGrid(); showRecommendations(); }); document.getElementById('countryFilter').addEventListener('change', e => { countryFilter = e.target.value; renderGrid(); showRecommendations(); }); function toggleTheme() { const themes = ['dark', 'light', 'volvo', 'mercedes', 'bmw', 'lada']; const labels = { dark: '🌙 Тёмная', light: '☀️ Светлая', volvo: '🔵 Volvo', mercedes: '⚪ Mercedes', bmw: '🔷 BMW', lada: '🔴 Lada' }; let current = 'dark'; if (document.body.classList.contains('light')) current = 'light'; else if (document.body.classList.contains('volvo')) current = 'volvo'; else if (document.body.classList.contains('mercedes')) current = 'mercedes'; else if (document.body.classList.contains('bmw')) current = 'bmw'; else if (document.body.classList.contains('lada')) current = 'lada'; const next = themes[(themes.indexOf(current) + 1) % themes.length]; document.body.classList.remove('dark', 'light', 'volvo', 'mercedes', 'bmw', 'lada'); document.body.classList.add(next); document.getElementById('themeBtn').textContent = labels[next]; localStorage.setItem('car_theme', next); } function openExitModal() { document.getElementById('exitModal').classList.add('show'); } function confirmExit() { document.getElementById('exitModal').classList.remove('show'); document.body.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;"><div><h1 style="font-size:32px;background:linear-gradient(90deg,#ff6ec7,#ffd93d);-webkit-background-clip:text;background-clip:text;color:transparent;">Спасибо за игру! 👋</h1><p style="opacity:.7;margin-top:12px;">Можешь закрыть вкладку.</p></div></div>`; setTimeout(() => { window.close(); }, 300); } const noBtn = document.getElementById('noBtn'); let noBtnMoved = false; noBtn.addEventListener('mouseenter', () => { if (noBtnMoved) return; noBtnMoved = true; const dx = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 120); const dy = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 80); noBtn.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random() - 0.5) * 30}deg)`; noBtn.style.opacity = '0.6'; }); noBtn.addEventListener('mousedown', e => { e.preventDefault(); const dx = (Math.random() > 0.5 ? 1 : -1) * (100 + Math.random() * 150); const dy = (Math.random() > 0.5 ? 1 : -1) * (60 + Math.random() * 100); noBtn.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random() - 0.5) * 40}deg)`; }); const toTopBtn = document.getElementById('toTop'); function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); } window.addEventListener('scroll', () => { if (window.scrollY > 300) toTopBtn.classList.add('show'); else toTopBtn.classList.remove('show'); }); document.getElementById('totalCount').textContent = CARS.length; buildFilters(); renderGrid(); updateWeights(); showRecommendations(); const savedTheme = localStorage.getItem('car_theme'); if (savedTheme === 'light') { document.body.classList.remove('dark'); document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '☀️ Светлая'; } else if (savedTheme === 'volvo') { document.body.classList.remove('dark'); document.body.classList.add('volvo'); document.getElementById('themeBtn').textContent = '🔵 Volvo'; } else if (savedTheme === 'mercedes') { document.body.classList.remove('dark'); document.body.classList.add('mercedes'); document.getElementById('themeBtn').textContent = '⚪ Mercedes'; } else if (savedTheme === 'bmw') { document.body.classList.remove('dark'); document.body.classList.add('bmw'); document.getElementById('themeBtn').textContent = '🔷 BMW'; } else if (savedTheme === 'lada') { document.body.classList.remove('dark'); document.body.classList.add('lada'); document.getElementById('themeBtn').textContent = '🔴 Lada'; } </script>
+</body>
+
+</html>
